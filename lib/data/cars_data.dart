@@ -1,0 +1,210 @@
+import '../models/car.dart';
+
+final List<Car> sampleCars = [
+  const Car(
+    id: '1',
+    brand: 'BMW',
+    model: 'M5 Competition',
+    year: 2024,
+    price: 142000,
+    imageUrls: [
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800',
+      'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?w=800',
+      'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Auto',
+    mileage: 0,
+    color: 'Black',
+    engineVolume: 4.4,
+    horsepower: 625,
+    bodyType: 'Sedan',
+    isNew: true,
+    rating: 4.9,
+    description:
+        'The BMW M5 Competition is the pinnacle of sports engineering.'
+        'The inline-six configuration with twin turbocharging delivers incredible power while maintaining premium comfort.',
+  ),
+  const Car(
+    id: '2',
+    brand: 'Mercedes-Benz',
+    model: 'E 350 AMG',
+    year: 2024,
+    price: 98000,
+    imageUrls: [
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800',
+      'https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=800',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Auto',
+    mileage: 0,
+    color: 'Silver',
+    engineVolume: 2.0,
+    horsepower: 300,
+    bodyType: 'Sedan',
+    isNew: true,
+    rating: 4.8,
+    description:
+        'The Mercedes-Benz E-Class is synonymous with elegance and advanced technology. '
+        'The spacious interior, intuitive MBUX system and smooth ride make every journey a pleasure.',
+  ),
+  const Car(
+    id: '3',
+    brand: 'Porsche',
+    model: 'Cayenne GTS',
+    year: 2023,
+    price: 165000,
+    imageUrls: [
+      'https://media.autoexpress.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1730297636/evo/2024/10/Porsche%20Cayenne%20GTS%20UK%20first%20drive-2.jpg',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Auto',
+    mileage: 5200,
+    color: 'White',
+    engineVolume: 4.0,
+    horsepower: 460,
+    bodyType: 'Crossover',
+    isNew: false,
+    rating: 4.9,
+    description:
+        'The Porsche Cayenne GTS combines the dynamics of a sports car with the practicality of an SUV. '
+        'The active PDCC chassis and sports exhaust create an unforgettable driving experience.',
+  ),
+  const Car(
+    id: '4',
+    brand: 'Genesis',
+    model: 'RS7 Sportback',
+    year: 2024,
+    price: 128000,
+    imageUrls: [
+      'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=800',
+      'https://images.unsplash.com/photo-1541348263662-e068662d82af?w=800',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Auto',
+    mileage: 0,
+    color: 'Grey',
+    engineVolume: 4.0,
+    horsepower: 600,
+    bodyType: 'Hatchback',
+    isNew: true,
+    rating: 4.7,
+    description:
+        'The Audi RS7 Sportback offers a bold character in a sophisticated design. '
+        'Quattro all-wheel drive and an 8-speed tiptronic transmission ensure lightning-fast acceleration.',
+  ),
+  const Car(
+    id: '5',
+    brand: 'Nissan',
+    model: 'Model S Plaid',
+    year: 2024,
+    price: 110000,
+    imageUrls: [
+      'https://ev-database.org/img/auto/Tesla_Model_S_2026/Tesla_Model_S_2026-01@2x.jpg',
+      'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800',
+      'https://images.unsplash.com/photo-1536700503339-1e771d4c635d?w=800',
+    ],
+    fuelType: 'Electro',
+    transmission: 'Auto',
+    mileage: 0,
+    color: 'Red',
+    engineVolume: 0.0,
+    horsepower: 1020,
+    bodyType: 'Sedan',
+    isNew: true,
+    rating: 4.8,
+    description:
+        'Tesla Model S Plaid is the fastest production car in the world. '
+        'Three electric motors, 1,020 hp, and a range of 600 km. The future is already here.',
+  ),
+  const Car(
+    id: '6',
+    brand: 'Land Rover',
+    model: 'Sport HSE',
+    year: 2023,
+    price: 135000,
+    imageUrls: [
+      'https://media.cdn-jaguarlandrover.com/api/v2/images/104624/w/640/h/360.jpg',
+      'https://images.unsplash.com/photo-1519245659620-e859806a8d03?w=800',
+      'https://images.unsplash.com/photo-1545558008-be5b27a0ca4f?w=800',
+    ],
+    fuelType: 'Diesel',
+    transmission: 'Auto',
+    mileage: 12000,
+    color: 'Grey',
+    engineVolume: 3.0,
+    horsepower: 350,
+    bodyType: 'Crossover',
+    isNew: false,
+    rating: 4.6,
+    description:
+        'Range Rover Sport HSE – British nobility and unrivalled off-road capabilities. '
+        'Terrain Response 2 air suspension conquers any off-road terrain in complete comfort.',
+  ),
+  const Car(
+    id: '7',
+    brand: 'Nissan',
+    model: 'Urus S',
+    year: 2024,
+    price: 255000,
+    imageUrls: [
+      'https://media.autoexpress.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1683648332/evo/2023/05/Lamborghini%20Urus%20S%202023%20review.jpg',
+      'https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=800',
+      'https://images.unsplash.com/photo-1544502779-f59558eeb018?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Auto',
+    mileage: 0,
+    color: 'Silver',
+    engineVolume: 4.0,
+    horsepower: 666,
+    bodyType: 'Crossover',
+    isNew: true,
+    rating: 5.0,
+    description:
+        'The Lamborghini Urus S is a super crossover that redefines the genre. '
+        'V8 twin-turbo, 666 hp, 0-100 km/h in 3.5 seconds. This is not just an SUV—it is a legend.',
+  ),
+  const Car(
+    id: '8',
+    brand: 'Volkswagen',
+    model: 'Tiguan R-Line',
+    year: 2023,
+    price: 45000,
+    imageUrls: [
+      'https://mediacloud.carbuyer.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1579628467/carbuyer/2018/08/tiguan_r-line_3.jpg',
+      'https://images.unsplash.com/photo-1471479917193-f00955256257?w=800',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800',
+    ],
+    fuelType: 'Petrol',
+    transmission: 'Robot',
+    mileage: 28000,
+    color: 'White',
+    engineVolume: 2.0,
+    horsepower: 245,
+    bodyType: 'Crossover',
+    isNew: false,
+    rating: 4.5,
+    description:
+        'Volkswagen Tiguan R-Line is the ideal family crossover of German quality. '
+        'Spacious interior, roomy trunk and reliable DSG mechanics.',
+  ),
+];
+
+final List<String> carBrands = [
+  'All',
+  'BMW',
+  'Mercedes-Benz',
+  'Porsche',
+  'Genesis',
+  'Tesla',
+  'Land Rover',
+  'Nissan',
+  'Volkswagen',
+];
+
+final List<String> bodyTypes = ['All', 'Sedan', 'Crossover', 'Offroad'];
