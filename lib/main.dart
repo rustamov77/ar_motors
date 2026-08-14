@@ -1,8 +1,4 @@
-// ignore_for_file: unused_import
-
-import 'package:car_sales_project/data/cars_data.dart';
 import 'package:car_sales_project/firebase_options.dart';
-import 'package:car_sales_project/services/firestore_service.dart';
 import 'package:car_sales_project/theme/theme_provider.dart';
 import 'package:car_sales_project/theme/locale_provider.dart';
 import 'package:firebase_core/firebase_core.dart';

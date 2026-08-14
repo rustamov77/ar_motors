@@ -449,11 +449,11 @@ class _ImageCarouselState extends State<_ImageCarousel> {
       PageRouteBuilder(
         opaque: false,
         barrierColor: Colors.black,
-        pageBuilder: (_, __, ___) => _FullScreenGallery(
+        pageBuilder: (_, _, _) => _FullScreenGallery(
           imageUrls: urls,
           initialIndex: index,
         ),
-        transitionsBuilder: (_, anim, __, child) =>
+        transitionsBuilder: (_, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
       ),
     );
@@ -488,7 +488,7 @@ class _ImageCarouselState extends State<_ImageCarousel> {
                 urls[i],
                 fit: BoxFit.cover,
                 width: double.infinity,
-                errorBuilder: (_, __, ___) => Container(
+                errorBuilder: (_, _, _) => Container(
                   color: Theme.of(context).colorScheme.surface,
                   child: Icon(
                     Icons.directions_car,
@@ -638,8 +638,8 @@ class _FullScreenGalleryState extends State<_FullScreenGallery>
     } else {
       final pos = _doubleTapDetails?.localPosition ?? Offset.zero;
       _animateTo(Matrix4.identity()
-        ..translate(-pos.dx * 1.5, -pos.dy * 1.5)
-        ..scale(2.5));
+        ..translateByDouble(-pos.dx * 1.5, -pos.dy * 1.5, 0, 1)
+        ..scaleByDouble(2.5, 2.5, 2.5, 1));
     }
   }
 
@@ -726,7 +726,7 @@ class _FullScreenGalleryState extends State<_FullScreenGallery>
                       widget.imageUrls[i],
                       fit: BoxFit.contain,
                       width: double.infinity,
-                      errorBuilder: (_, __, ___) => const Icon(
+                      errorBuilder: (_, _, _) => const Icon(
                         Icons.broken_image_outlined,
                         color: Colors.white38,
                         size: 64,

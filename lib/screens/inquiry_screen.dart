@@ -173,7 +173,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
                       child: Image.network(
                         widget.car!.imageUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Icon(
+                        errorBuilder: (_, _, _) => Icon(
                           Icons.directions_car,
                           color: Theme.of(context)
                               .colorScheme

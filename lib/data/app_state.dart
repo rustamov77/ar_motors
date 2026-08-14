@@ -9,7 +9,7 @@ class AppState extends ChangeNotifier {
   final _fs = FirestoreService();
 
   List<Car> _cars = [];
-  List<Car> _favorites = [];
+  final List<Car> _favorites = [];
   List<Inquiry> _inquiries = [];
   String _selectedBrand = 'All';
   String _selectedBodyType = 'All';
@@ -125,7 +125,9 @@ class AppState extends ChangeNotifier {
       if (_searchQuery.isNotEmpty) {
         final q = _searchQuery.toLowerCase();
         if (!car.fullName.toLowerCase().contains(q) &&
-            !car.bodyType.toLowerCase().contains(q)) return false;
+            !car.bodyType.toLowerCase().contains(q)) {
+          return false;
+        }
       }
       return true;
     }).toList();

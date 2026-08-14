@@ -142,7 +142,7 @@ class _AddCarFab extends StatelessWidget {
     final tab = DefaultTabController.of(context);
     return AnimatedBuilder(
       animation: tab,
-      builder: (_, __) => tab.index == 0
+      builder: (_, _) => tab.index == 0
           ? FloatingActionButton.extended(
               onPressed: () => Navigator.push(
                 context,
@@ -194,7 +194,7 @@ class _CarsTab extends StatelessWidget {
         return ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
           itemCount: cars.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          separatorBuilder: (_, _) => const SizedBox(height: 10),
           itemBuilder: (context, i) {
             final car = cars[i];
             return Container(
@@ -212,7 +212,7 @@ class _CarsTab extends StatelessWidget {
                     width: 60,
                     height: 50,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (_, _, _) => Container(
                       width: 60,
                       height: 50,
                       color: Theme.of(context).colorScheme.surface,
@@ -350,7 +350,7 @@ class _InquiriesTab extends StatelessWidget {
         return ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
           itemCount: list.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          separatorBuilder: (_, _) => const SizedBox(height: 10),
           itemBuilder: (_, i) =>
               _AdminInquiryCard(inquiry: list[i], fs: fs),
         );

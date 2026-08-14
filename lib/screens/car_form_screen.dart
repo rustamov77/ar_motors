@@ -358,7 +358,7 @@ class _CarFormScreenState extends State<CarFormScreen> {
                           child: Image.network(
                             url,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (_, _, _) => Container(
                               color: Theme.of(context).colorScheme.surface,
                               child: Icon(Icons.broken_image_outlined,
                                 color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3)),
