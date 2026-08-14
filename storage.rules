@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Cloud Storage security rules for AR MOTORS.
+//
+// Car photos are uploaded to `cars/{timestamp}.jpg` (see
+// lib/screens/car_form_screen.dart and lib/admin/widgets/admin_car_form_dialog.dart)
+// and served through public download URLs, so they must stay world-readable.
+// Writing is restricted to administrators.
+//
+// `firestore.exists()` is a cross-service rules feature: it lets Storage rules
+// reuse the same `admins/{uid}` document that firestore.rules checks, so admin
+// identity is defined in exactly one place. Verify it in the Rules Playground
+// after deploying; if cross-service access is unavailable in your project,
+// switch isAdmin() to a custom-claim check (request.auth.token.admin == true).
+//
+// Deploy:  firebase deploy --only storage
+// Or paste into Firebase console -> Storage -> Rules.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(
+             /databases/(default)/documents/admins/$(request.auth.uid)
+           );
+    }
+
+    // ── car photos ──────────────────────────────────────────────────────
+    match /cars/{imageId} {
+      allow read: if true;
+
+      // Admins only, images only, 10 MB ceiling.
+      allow write: if isAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      allow delete: if isAdmin();
+    }
+
+    // ── everything else ─────────────────────────────────────────────────
+    // Deny by default: no other prefix in the bucket is reachable.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

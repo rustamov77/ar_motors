@@ -74,7 +74,9 @@ Targets Android, iOS, Web, Windows and macOS from a single codebase.
 - **Lead management** — review incoming inquiries, move them through their
   status pipeline, and **export to CSV** (UTF-8 BOM, so Excel reads Cyrillic
   correctly).
-- **Protected access** — dedicated admin sign-in screen.
+- **Protected access** — dedicated admin sign-in screen, gated by an
+  `admins/{uid}` document that the Firestore security rules enforce
+  server-side, so a tampered client gains nothing.
 
 ---
 
@@ -127,12 +129,43 @@ The app expects two Firestore collections, `cars` and `inquiries`; their
 document shapes are defined in `lib/models/car.dart` and
 `lib/models/inquiry.dart`.
 
-> **Security rules:** Firebase client API keys are public by design — they
-> identify your project, they don't grant access to it. Your data is protected
-> by Firestore and Storage **security rules**, so write real ones before
-> exposing the project publicly. Don't leave the database in test mode.
+### 4. Grant yourself admin rights
 
-### 4. Run
+Admin identity lives in a third collection, `admins`: a user is an
+administrator if and only if the document `admins/{their-uid}` exists. Nothing
+about admin status is hardcoded in the source.
+
+1. Sign up in the app (or Firebase console → **Authentication** → Users).
+2. Copy your **User UID**.
+3. In **Firestore Database**, create a collection `admins` with a document
+   whose **ID is that UID**. The document body can be empty — only its
+   existence matters.
+
+Both `firestore.rules` and the client (`lib/services/auth_service.dart`) check
+that same document, so the UI and the backend can never disagree.
+
+### 5. Deploy the security rules
+
+Firebase client API keys are public by design — they identify your project,
+they don't grant access to it. What actually protects your data is the security
+rules, which ship with this repo:
+
+| File | Enforces |
+| ---- | -------- |
+| `firestore.rules` | Public read on `cars`, admin-only writes; buyers read only their own `inquiries`; inquiry payloads are shape- and size-checked; everything else denied |
+| `storage.rules` | Public read on `cars/*` images, admin-only uploads capped at 10 MB and restricted to `image/*` |
+
+```bash
+firebase deploy --only firestore:rules,storage
+```
+
+Or paste the file contents into the Firebase console (**Firestore Database →
+Rules** and **Storage → Rules**).
+
+> Do not leave the database in test mode. Test mode allows anyone with your app
+> to read and write every document.
+
+### 6. Run
 
 Buyer app:
 
@@ -147,7 +180,7 @@ Admin panel (separate entry point):
 flutter run -t lib/main_admin.dart -d chrome
 ```
 
-### 5. Build for release
+### 7. Build for release
 
 ```bash
 flutter build apk --release                          # Android
@@ -155,15 +188,42 @@ flutter build web --release                          # Buyer web app
 flutter build web --release -t lib/main_admin.dart   # Admin web app
 ```
 
-> The Android release build currently uses the debug signing config
-> (`android/app/build.gradle.kts`). Set up a proper keystore and
-> `android/key.properties` before shipping to the Play Store.
+#### Android signing
+
+Release signing reads `android/key.properties`, which is git-ignored along with
+the keystore itself. Without that file the release build falls back to the debug
+keystore and Gradle prints a warning — such a build runs locally but must never
+reach the Play Store.
+
+To sign properly, generate a keystore:
+
+```bash
+keytool -genkey -v -keystore ~/ar-motors-release.jks \
+        -keyalg RSA -keysize 2048 -validity 10000 -alias ar-motors
+```
+
+…then copy the template and fill it in:
+
+```bash
+cp android/key.properties.example android/key.properties
+```
+
+> On Windows, use forward slashes in `storeFile`. `.properties` is a Java format
+> in which backslashes are escape characters, so `C:\Users\me\key.jks` is read as
+> `C:Usersmekey.jks` and fails to resolve.
+
+Back the `.jks` file up somewhere safe — losing it means you can no longer ship
+updates to an existing Play Store listing.
 
 ---
 
 ## Project structure
 
 ```
+firestore.rules               # Firestore security rules
+storage.rules                 # Cloud Storage security rules
+android/
+└── key.properties.example    # Release signing template
 lib/
 ├── main.dart                 # Buyer app entry point
 ├── main_admin.dart           # Admin panel entry point

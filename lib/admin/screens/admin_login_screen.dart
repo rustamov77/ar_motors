@@ -45,8 +45,9 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
       return;
     }
 
-    if (!_auth.isAdmin) {
+    if (!await _auth.loadAdminStatus()) {
       await _auth.signOut();
+      if (!mounted) return;
       setState(() {
         _loading = false;
         _error = 'Доступ запрещён: этот аккаунт не является администратором';

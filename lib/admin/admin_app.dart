@@ -30,24 +30,67 @@ class AdminAuthGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final auth = AuthService();
-
     return StreamBuilder<User?>(
-      stream: auth.authStateChanges,
+      stream: AuthService().authStateChanges,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Scaffold(
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            body: const Center(
-              child: CircularProgressIndicator(color: AppTheme.accent),
-            ),
-          );
+          return const _AdminLoading();
         }
 
         final user = snapshot.data;
-        if (user == null || !auth.isAdmin) {
-          return const AdminLoginScreen();
+        if (user == null) return const AdminLoginScreen();
+
+        return _AdminGate(uid: user.uid);
+      },
+    );
+  }
+}
+
+class _AdminLoading extends StatelessWidget {
+  const _AdminLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: const Center(
+        child: CircularProgressIndicator(color: AppTheme.accent),
+      ),
+    );
+  }
+}
+
+/// Resolves admin status against Firestore once per signed-in user, so a
+/// rebuild of the auth stream doesn't trigger a fresh lookup.
+class _AdminGate extends StatefulWidget {
+  const _AdminGate({required this.uid});
+
+  final String uid;
+
+  @override
+  State<_AdminGate> createState() => _AdminGateState();
+}
+
+class _AdminGateState extends State<_AdminGate> {
+  late Future<bool> _isAdmin = AuthService().loadAdminStatus();
+
+  @override
+  void didUpdateWidget(_AdminGate oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.uid != widget.uid) {
+      _isAdmin = AuthService().loadAdminStatus();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _isAdmin,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const _AdminLoading();
         }
+        if (snapshot.data != true) return const AdminLoginScreen();
         return const AdminShell();
       },
     );

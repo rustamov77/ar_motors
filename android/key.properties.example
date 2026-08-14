@@ -1,0 +1,30 @@
+# Android release signing.
+#
+# Copy this file to `android/key.properties` (git-ignored) and fill in the
+# values for your own keystore. Generate a keystore with:
+#
+#   keytool -genkey -v -keystore ~/ar-motors-release.jks \
+#           -keyalg RSA -keysize 2048 -validity 10000 -alias ar-motors
+#
+# On Windows (PowerShell), keytool ships with the JDK bundled in Android Studio:
+#
+#   keytool -genkey -v -keystore $env:USERPROFILE\ar-motors-release.jks `
+#           -keyalg RSA -keysize 2048 -validity 10000 -alias ar-motors
+#
+# Keep the .jks file OUT of the repository and back it up somewhere safe:
+# losing it means you can no longer ship updates to an existing Play listing.
+
+storePassword=your-keystore-password
+keyPassword=your-key-password
+keyAlias=ar-motors
+
+# Absolute path, or a path relative to the `android/app` directory.
+#
+# IMPORTANT on Windows: this is a Java .properties file, where a backslash is
+# an escape character. `C:\Users\me\key.jks` is silently read as `C:Usersmekey.jks`
+# (and `\t` becomes a tab), which then fails to resolve. Use forward slashes:
+#
+#   storeFile=C:/Users/me/ar-motors-release.jks
+#
+# ...or double every backslash: C:\\Users\\me\\ar-motors-release.jks
+storeFile=/absolute/path/to/ar-motors-release.jks

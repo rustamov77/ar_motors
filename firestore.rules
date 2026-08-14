@@ -1,0 +1,81 @@
+rules_version = '2';
+
+// Cloud Firestore security rules for AR MOTORS.
+//
+// Admin identity lives in the `admins` collection: a user is an administrator
+// if and only if the document `admins/{their-uid}` exists. Create it once from
+// the Firebase console (Firestore -> Start collection "admins" -> Document ID =
+// the UID from Authentication -> Users). The client resolves admin status
+// against exactly the same document (see lib/services/auth_service.dart), so
+// the UI and the backend can never disagree.
+//
+// Deploy:  firebase deploy --only firestore:rules
+// Or paste into Firebase console -> Firestore Database -> Rules.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // ── admins ──────────────────────────────────────────────────────────
+    // A signed-in user may check their own admin document and nothing else.
+    // Granting admin rights is done from the console or the Admin SDK only —
+    // never from the client, otherwise anyone could promote themselves.
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // ── cars ────────────────────────────────────────────────────────────
+    // Public catalogue: anyone may browse it, only admins may change it.
+    match /cars/{carId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── inquiries ───────────────────────────────────────────────────────
+    match /inquiries/{inquiryId} {
+
+      // Buyers see only their own leads (the client query filters on userId,
+      // which is what makes this rule satisfiable); admins see all of them.
+      allow get, list: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      // A signed-in user may file a lead only under their own uid, and only
+      // with the expected shape. The size caps stop a client from using the
+      // collection as free unbounded storage.
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasAll([
+             'userId', 'carId', 'carName', 'carPrice',
+             'name', 'phone', 'message', 'createdAt', 'status'
+           ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 32
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.carId is string
+        && request.resource.data.status is string;
+
+      // Only admins move a lead through its status pipeline or remove it.
+      allow update, delete: if isAdmin();
+    }
+
+    // ── everything else ─────────────────────────────────────────────────
+    // Deny by default: any collection not listed above is unreachable.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

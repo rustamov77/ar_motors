@@ -18,7 +18,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
-    final isAdmin = AuthService().isAdmin;
+    final isAdmin = AuthService().loadAdminStatus();
     final s = context.watch<LocaleProvider>().s;
     final lp = context.watch<LocaleProvider>();
 
@@ -198,37 +198,43 @@ class ProfileScreen extends StatelessWidget {
                     ),
             ),
 
-            // Admin Panel
-            if (isAdmin) ...[
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const AdminPanelScreen()),
-                  ),
-                  icon: const Icon(Icons.admin_panel_settings_outlined,
-                      color: AppTheme.accent),
-                  label: Text(
-                    s.adminPanel,
-                    style: GoogleFonts.nunito(
-                      color: AppTheme.accent,
-                      fontWeight: FontWeight.w700,
+            // Admin Panel — shown only to users with an `admins/{uid}` doc.
+            FutureBuilder<bool>(
+              future: isAdmin,
+              builder: (context, snapshot) {
+                if (snapshot.data != true) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const AdminPanelScreen()),
+                      ),
+                      icon: const Icon(Icons.admin_panel_settings_outlined,
+                          color: AppTheme.accent),
+                      label: Text(
+                        s.adminPanel,
+                        style: GoogleFonts.nunito(
+                          color: AppTheme.accent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(
+                            color: AppTheme.accent.withValues(alpha: 0.5)),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
                     ),
                   ),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                        color: AppTheme.accent.withValues(alpha: 0.5)),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+                );
+              },
+            ),
 
             const SizedBox(height: 28),
 
